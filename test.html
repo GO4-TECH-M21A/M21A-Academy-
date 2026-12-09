@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M21A FORMATION - Concours directs</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#edf1f7;
+ margin:0;padding:12px;color:#222
+}
+.container{
+ max-width:850px;margin:auto;background:white;
+ padding:18px;border-radius:12px;
+ box-shadow:0 3px 15px #0002
+}
+.header{
+ background:#123b70;color:white;
+ text-align:center;padding:20px 10px;
+ border-radius:10px
+}
+.school-img{
+ width:110px;height:110px;object-fit:contain;
+ border-radius:50%;background:white;
+ padding:5px;margin-bottom:8px
+}
+.header h1{margin:5px;font-size:27px}
+.header h2{font-size:19px}
+.info{
+ background:#eaf1fb;padding:15px;
+ border-radius:8px;margin:18px 0;line-height:1.8
+}
+input[type=text]{
+ width:100%;padding:12px;margin:7px 0 15px;
+ border:1px solid #bbb;border-radius:6px
+}
+.question{
+ border:1px solid #ddd;padding:15px;
+ margin:15px 0;border-radius:9px
+}
+.question h3{color:#123b70;font-size:16px;line-height:1.5}
+.option{
+ display:block;padding:11px;margin:6px 0;
+ background:#f4f6f9;border-radius:6px;cursor:pointer
+}
+.option:hover{background:#e1ecfa}
+.option input{margin-right:8px}
+button{
+ border:0;padding:14px;border-radius:7px;
+ font-size:16px;font-weight:bold;cursor:pointer
+}
+.submit{
+ background:#137b43;color:white;width:100%;margin-top:15px
+}
+.submit:disabled{background:gray}
+.result{
+ display:none;background:#e8f5e9;padding:20px;
+ margin-top:20px;border-radius:10px;text-align:center
+}
+.reset{background:#123b70;color:white;margin-top:10px}
+#correction{display:none;margin-top:20px}
+.correct{color:green;font-weight:bold}
+.wrong{color:red;font-weight:bold}
+footer{
+ text-align:center;margin-top:25px;
+ color:#666;font-size:13px;line-height:1.8
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+
+
+<img src="image.jpg" alt="Logo M21A Formation"
+class="school-img" onerror="this.style.display='none'">
+
+<h1>M21A FORMATION</h1>
+<p><strong>PRÉPARATION AUX CONCOURS DIRECTS</strong></p>
+<h2>TEST ET VÉRIFICATION DE TON NIVEAU</h2>
+<p>Questionnaire d'évaluation générale</p>
+
+</div>
+
+<div class="info">
+<strong>CONSIGNES :</strong><br>
+1. Répondez à toutes les questions.<br>
+2. Cochez la ou les bonnes réponses.<br>
+3. Certaines questions comportent plusieurs bonnes réponses.<br>
+4. Barème : 1 point par question.<br>
+5. Toute question non répondue vaut zéro point.
+</div>
+
+<label><strong>Nom et prénom du candidat :</strong></label>
+<input type="text" id="nom" placeholder="Entrez votre nom et prénom">
+
+<label><strong>Numéro du candidat :</strong></label>
+<input type="text" id="numero" placeholder="Numéro du candidat">
+
+<form id="quiz">
+<div id="questions"></div>
+
+<button type="button" class="submit"
+id="valider" onclick="terminer()">
+VALIDER MES RÉPONSES
+</button>
+</form>
+
+<div class="result" id="result">
+<h2>RÉSULTAT DU CANDIDAT</h2>
+<h1 id="score"></h1>
+<p id="identite"></p>
+<h3 id="appreciation"></h3>
+<button class="reset" onclick="afficherCorrection()">
+VOIR LA CORRECTION
+</button>
+</div>
+
+<div id="correction">
+<h2 style="color:#123b70">CORRECTION DU TEST</h2>
+<div id="details"></div>
+</div>
+
+<footer>
+<strong>M21A FORMATION</strong><br>
+Préparation aux concours directs<br>
+M21A Academy c'est vaincre l'impossible!
+ Notre devise : decoder ,transformer ,solution
+</footer>
+
+</div>
+
+<script>
+
+const questions = [
+
+["Comment s'écrit « 281 » en lettres ?",
+["Deux cent quatre-vingt un","Deux cent quatre-vingt-un","Deux-cent-quatre-vingt-un","Deux cents quatre-vingt-un"],[1]],
+
+["Ouvrez vos livres à la page...",
+["quatre-vingt","quatre-vingts","quatre vingt","quatre vingts"],[1]],
+
+["Le mot « épithète » renvoie à :",
+["Une classe grammaticale","Son sens","Son rôle syntaxique","Autre chose"],[2]],
+
+["« La femme qui marche s'appelle Fatou ». Quelle est la fonction de « qui » ?",
+["Sujet","COD","COI","Complément du nom"],[0]],
+
+["Quelle est l'orthographe correcte au pluriel ?",
+["Des comptes rendus","Des compte-rendus","Des comptes-rendu","Des compte rendu"],[0]],
+
+["Jean-Pierre Guingané est un écrivain qui excellait dans :",
+["Le roman","Le théâtre","Les contes","Les nouvelles"],[1]],
+
+["En quoi le mot « poubelle » est-il une métonymie ?",
+["L'objet est inventé","L'objet est désigné par le nom de son concepteur","Le mot désigne un élément de l'objet","Le mot est un néologisme"],[1]],
+
+["Qui a écrit « Devoir de cuissage » ?",
+["Monique Ilboudo","Bernadette Dao","Hadiza Sanoussi","Sophie Kam"],[2]],
+
+["Quel philosophe est à l'origine de la dialectique du maître et de l'esclave ?",
+["Hegel","Aristote","Platon","Adama Siguiré"],[0]],
+
+["Au Burkina Faso, le Premier ministre :",
+["Est membre du gouvernement","Est nommé au sein de la majorité","Est nommé par le président du Faso","Nomme les ministres"],[0,2]],
+
+["Ligdicash est une initiative d'origine :",
+["Burkinabè","Française","Américaine","Russe"],[0]],
+
+["Apollinaire Joachimson Kyélem de Tambèla a été Premier ministre pendant :",
+["21,5 mois","23,5 mois","25,5 mois","30 mois"],[2]],
+
+["Quel est le sigle de l'établissement qui s'occupe de la santé des travailleurs au Burkina Faso ?",
+["OSB","SBT","ONST","OST"],[3]],
+
+["Quel est le groupe sanguin qui n'a pas d'agglutinine dans le plasma ?",
+["O","A","B","AB"],[3]],
+
+["Qu'est-ce qu'un ovocyte ?",
+["Une cellule reproductrice féminine en développement","La gonade de la femme","La gonade de l'homme","La cellule reproductrice chez l'homme"],[0]],
+
+["Combien de paires de chromosomes possède l'être humain ?",
+["12","13","46","23"],[3]],
+
+["Si lim f(x) = -5 quand x tend vers +∞, alors :",
+["f n'est pas dérivable en 5","La droite x = -5 est asymptote verticale à (Cf)","La droite y = -5 est asymptote horizontale à (Cf)","f est croissante"],[2]],
+
+["Soit la suite (Un) définie par Un = 3n - 7. Quel est son centième terme U100 ?",
+["290","320","293","307"],[2]],
+
+["Le nombre complexe z = (1 - i)⁶⁴ est :",
+["Réel","Imaginaire pur","Complexe","Toutes les réponses"],[0]],
+
+["Soit la suite (Un) définie par U0 = 3 et Un+1 = 2Un - 1. On pose Vn = Un - 1. Alors :",
+["Vn est une suite géométrique","Vn est divergente","Un est divergente","Un est une suite arithmétique"],[0,2]],
+
+["Une solution monobasique forte de concentration C = 10⁻² mol/L a un pH égal à :",
+["12","4,5","5,6","2"],[0]],
+
+["La formule générale d'un alcane est :",
+["CxHy","CxHy-2","CxHy+2","CxH2x+2"],[3]],
+
+["Trouvez le prochain nombre : 10 - 13 - 17 - 22 - 28 - ?",
+["25","45","35","27"],[2]],
+
+["Trouvez l'intrus :",
+["DE","MN","IK","WX"],[2]],
+
+["Deux pintades et deux chiots ont au total :",
+["10 pattes","14 pattes","12 pattes","18 pattes"],[2]]
+
+];
+
+const lettres=["a","b","c","d"];
+const zone=document.getElementById("questions");
+
+questions.forEach((q,i)=>{
+ let multiple=[9,19].includes(i);
+ let html=`<div class="question"><h3>${i+1}) ${q[0]}</h3>`;
+
+ q[1].forEach((option,j)=>{
+ html+=`
+ <label class="option">
+ <input type="${multiple?"checkbox":"radio"}"
+ name="q${i}" value="${j}">
+ ${lettres[j]}) ${option}
+ </label>`;
+ });
+
+ html+="</div>";
+ zone.innerHTML+=html;
+});
+
+let termineTest=false;
+
+function terminer(){
+
+ if(termineTest)return;
+
+ let nom=document.getElementById("nom").value.trim();
+
+ if(!nom){
+ alert("Veuillez saisir le nom du candidat.");
+ return;
+ }
+
+ let points=0;
+ let details="";
+
+ questions.forEach((q,i)=>{
+
+ let selection=Array.from(
+ document.querySelectorAll(`[name="q${i}"]:checked`)
+ ).map(x=>Number(x.value));
+
+ let bonnes=q[2];
+
+ let juste=selection.length===bonnes.length &&
+ selection.every(x=>bonnes.includes(x));
+
+ if(juste)points++;
+
+ details+=`
+ <div class="question">
+ <strong>Question ${i+1}</strong><br>
+ Votre réponse :
+ ${selection.length?selection.map(x=>lettres[x]).join(", "):"Aucune réponse"}
+ <br>
+ Bonne réponse :
+ <span class="correct">${bonnes.map(x=>lettres[x]).join(", ")}</span>
+ <br>
+ <span class="${juste?"correct":"wrong"}">
+ ${juste?"Bonne réponse":"Mauvaise réponse"}
+ </span>
+ </div>`;
+ });
+
+ termineTest=true;
+
+ document.getElementById("score").textContent=points+" / 25";
+
+ document.getElementById("identite").textContent=
+ "Candidat : "+nom+" | Numéro : "+
+ (document.getElementById("numero").value||"Non renseigné");
+
+ document.getElementById("appreciation").textContent=
+ points>=20?"Excellent travail ! Très bon niveau.":
+ points>=15?"Bon travail ! Continuez vos efforts.":
+ points>=10?"Niveau moyen. Renforcez vos révisions.":
+ "Niveau insuffisant. Il faut redoubler d'efforts.";
+
+ document.getElementById("details").innerHTML=details;
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("valider").disabled=true;
+ document.getElementById("valider").textContent="TEST TERMINÉ";
+
+ document.querySelectorAll("#quiz input").forEach(x=>{
+ x.disabled=true;
+ });
+
+ document.getElementById("nom").disabled=true;
+ document.getElementById("numero").disabled=true;
+
+ document.getElementById("result").scrollIntoView({
+ behavior:"smooth"
+ });
+}
+
+function afficherCorrection(){
+ document.getElementById("correction").style.display="block";
+ document.getElementById("correction").scrollIntoView({
+ behavior:"smooth"
+ });
+}
+
+</script>
+</body>
+</html>
