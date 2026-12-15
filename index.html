@@ -12,15 +12,29 @@
 
 <body>
 
-    <img scr="image.jpg">
     <header class="header">
 
         <div class="logo">
             <span>★</span> M21A <strong>ACADEMY</strong>
         </div>
 
-        <div class="menu">
+        <button class="menu" id="menuBtn" type="button">
             ☰
+        </button>
+
+    
+        <div class="menu-popup" id="menuPopup" hidden>
+
+            <h3>Bienvenue !</h3>
+
+            <button type="button" onclick="showForm('inscription')">
+                Création de compte
+            </button>
+
+            <button type="button" onclick="showForm('connexion')">
+                Connexion
+            </button>
+
         </div>
 
     </header>
@@ -35,13 +49,15 @@
 
             <p>Votre école en ligne, votre avenir commence ici.</p>
 
-            <a href="#inscription" class="btn btn-yellow">
+            <button class="btn btn-yellow"
+                onclick="showForm('inscription')">
                 ♙ Création de compte
-            </a>
+            </button>
 
-            <a href="#connexion" class="btn btn-white">
+            <button class="btn btn-white"
+                onclick="showForm('connexion')">
                 ⇥ Connexion
-            </a>
+            </button>
 
             <div class="indicators">
                 <span></span>
@@ -56,57 +72,73 @@
 
 
     
-    <section class="form-section" id="inscription">
+    <div class="modal" id="inscription" hidden>
 
-        <h2>Création de compte</h2>
+        <div class="form-section">
 
-        <div class="form-box">
+            <button class="close-btn" onclick="closeForms()">
+                ×
+            </button>
 
-            <h3>Inscrivez-vous à M21A Academy</h3>
+            <h2>Création de compte</h2>
 
-            <form>
+            <div class="form-box">
 
-                <input type="text" placeholder="Nom" required>
+                <h3>Inscrivez-vous à M21A Academy</h3>
 
-                <input type="text" placeholder="Prénom" required>
+                <form>
 
-                <input type="email" placeholder="Adresse e-mail" required>
+                    <input type="text" placeholder="Nom" required>
 
-                <input type="tel" placeholder="Numéro de téléphone">
+                    <input type="text" placeholder="Prénom" required>
 
-                <input type="password" placeholder="Mot de passe" required>
+                    <input type="email" placeholder="Adresse e-mail" required>
 
-                <button type="submit">S'inscrire</button>
+                    <input type="tel" placeholder="Numéro de téléphone">
 
-            </form>
+                    <input type="password" placeholder="Mot de passe" required>
+
+                    <button type="submit">S'inscrire</button>
+
+                </form>
+
+            </div>
 
         </div>
 
-    </section>
+    </div>
 
 
     
-    <section class="form-section" id="connexion">
+    <div class="modal" id="connexion" hidden>
 
-        <h2>Connexion</h2>
+        <div class="form-section">
 
-        <div class="form-box">
+            <button class="close-btn" onclick="closeForms()">
+                ×
+            </button>
 
-            <h3>Connectez-vous à votre compte</h3>
+            <h2>Connexion</h2>
 
-            <form>
+            <div class="form-box">
 
-                <input type="email" placeholder="Adresse e-mail" required>
+                <h3>Connectez-vous à votre compte</h3>
 
-                <input type="password" placeholder="Mot de passe" required>
+                <form>
 
-                <button type="submit">Se connecter</button>
+                    <input type="email" placeholder="Adresse e-mail" required>
 
-            </form>
+                    <input type="password" placeholder="Mot de passe" required>
+
+                    <button type="submit">Se connecter</button>
+
+                </form>
+
+            </div>
 
         </div>
 
-    </section>
+    </div>
 
 
     
@@ -140,10 +172,59 @@
     </section>
 
 
-    
     <footer>
-        <p>© 2026 M21A Academy - Tous droits réservés.</p>
+        <p>© 2026 M21A Academy - Apprendre aujourd'hui, innover demain.</p>
     </footer>
 
+
+    
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+        const menuPopup = document.getElementById("menuPopup");
+
+        
+        menuBtn.addEventListener("click", function() {
+
+            menuPopup.hidden = !menuPopup.hidden;
+
+        });
+
+        
+        function showForm(id) {
+
+            closeForms();
+
+            menuPopup.hidden = true;
+
+            document.getElementById(id).hidden = false;
+
+        }
+
+    
+        function closeForms() {
+
+            document.getElementById("inscription").hidden = true;
+
+            document.getElementById("connexion").hidden = true;
+
+        }
+
+    
+        document.querySelectorAll(".modal").forEach(function(modal) {
+
+            modal.addEventListener("click", function(event) {
+
+                if (event.target === modal) {
+                    closeForms();
+                }
+
+            });
+
+        });
+
+    </script>
+
 </body>
-</html>
+            </html>
+                
