@@ -1,99 +1,446 @@
 
 
-[hidden] {
-    display: none !important;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6fa;
+    color: #202b3c;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 6%;
+    background: #102f55;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2000;
+}
+
+.logo {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffc928;
+    font-size: 30px;
+}
+
+.logo strong {
+    color: #ffc928;
+}
 
 .menu {
-    cursor: pointer;
     border: none;
     background: transparent;
-    font-size: 28px;
     color: white;
-    padding: 8px;
+    font-size: 34px;
+    cursor: pointer;
+    padding: 5px 12px;
 }
+
+
 
 .menu-popup {
     position: absolute;
-    top: 65px;
-    right: 15px;
-    width: 220px;
+    top: 75px;
+    right: 5%;
+    width: 280px;
+    padding: 25px;
     background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
-    z-index: 2000;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    z-index: 4000;
 }
 
 .menu-popup h3 {
     text-align: center;
-    color: #12345a;
+    color: #102f55;
+    font-size: 22px;
+    margin-bottom: 15px;
 }
 
 .menu-popup button {
     width: 100%;
-    padding: 12px;
-    margin-top: 10px;
+    padding: 14px;
+    margin: 7px 0;
     border: none;
-    border-radius: 6px;
-    background: #12345a;
+    border-radius: 7px;
+    background: #102f55;
     color: white;
+    font-size: 16px;
     cursor: pointer;
 }
 
+.menu-popup button:hover {
+    background: #ffc928;
+    color: #102f55;
+}
+
+
+.hero {
+    min-height: 600px;
+    width: 100%;
+    background:
+        linear-gradient(
+            rgba(8, 30, 55, 0.65),
+            rgba(8, 30, 55, 0.65)
+        ),
+        url("image.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 850px;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: bold;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 21px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 30px;
+    margin: 10px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.btn-yellow {
+    background: #ffc928;
+    color: #102f55;
+}
+
+.btn-yellow:hover {
+    background: #e6ad00;
+    transform: translateY(-3px);
+}
+
+.btn-white {
+    background: white;
+    color: #102f55;
+}
+
+.btn-white:hover {
+    background: #102f55;
+    color: white;
+    border-color: white;
+}
+
+
+
+.indicators {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 45px;
+}
+
+.indicators span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+}
+
+.indicators span.active {
+    width: 35px;
+    border-radius: 10px;
+    background: #ffc928;
+}
+
+
+[hidden] {
+    display: none !important;
+}
 
 .modal {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.65);
+    background: rgba(0,0,0,0.75);
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 15px;
-    z-index: 3000;
+    padding: 20px;
+    z-index: 5000;
     overflow-y: auto;
 }
 
 .modal .form-section {
     position: relative;
     width: 100%;
-    max-width: 420px;
+    max-width: 500px;
     max-height: 90vh;
     overflow-y: auto;
+    padding: 35px 30px;
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-sizing: border-box;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
 }
+
+.modal .form-section h2 {
+    text-align: center;
+    color: #102f55;
+    font-size: 28px;
+    margin-bottom: 20px;
+    padding-right: 25px;
+}
+
+.modal .form-box {
+    width: 100%;
+}
+
+.modal .form-box h3 {
+    text-align: center;
+    color: #526174;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+
+
+.modal input {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 14px 0;
+    border: 1px solid #ccd4df;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.modal input:focus {
+    border-color: #102f55;
+    background: white;
+    box-shadow: 0 0 5px rgba(16,47,85,0.2);
+}
+
+.modal form button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #102f55;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal form button:hover {
+    background: #ffc928;
+    color: #102f55;
+}
+
 
 
 .close-btn {
     position: absolute;
     top: 8px;
-    right: 12px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
     border: none;
     background: transparent;
     color: #333;
-    font-size: 30px;
+    font-size: 35px;
     cursor: pointer;
 }
 
+/
 
-.modal input {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0;
-    box-sizing: border-box;
+.informations {
+    padding: 75px 7%;
+    background: #f4f6fa;
 }
 
-.modal form button {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 6px;
-    background: #12345a;
+.informations h2 {
+    text-align: center;
+    font-size: 34px;
+    color: #102f55;
+    margin-bottom: 40px;
+}
+
+.information-card {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    border-left: 5px solid #ffc928;
+}
+
+.information-card h3 {
+    color: #102f55;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.information-card p {
+    color: #526174;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/
+footer {
+    background: #102f55;
     color: white;
-    cursor: pointer;
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 15px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+
+@media screen and (max-width: 768px) {
+
+    body {
+        font-size: 16px;
     }
-        
+
+    .header {
+        min-height: 75px;
+        padding: 12px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .logo span {
+        font-size: 24px;
+    }
+
+    .menu {
+        font-size: 30px;
+    }
+
+    .menu-popup {
+        width: 250px;
+        right: 12px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 45px 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    .informations {
+        padding: 50px 18px;
+    }
+
+    .informations h2 {
+        font-size: 28px;
+    }
+
+    .information-card {
+        padding: 25px 20px;
+    }
+
+    .information-card h3 {
+        font-size: 20px;
+    }
+
+    .modal {
+        padding: 12px;
+    }
+
+    .modal .form-section {
+        padding: 35px 20px 25px;
+    }
+
+    .modal .form-section h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+@media screen and (max-width: 380px) {
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .modal .form-section {
+        padding: 35px 15px 20px;
+    }
+
+    }
+    
